@@ -1,0 +1,52 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Task Details{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+
+                <h2 class="fw-bold">{{ task.title }}</h2>
+
+                <hr>
+
+                <h6>Description</h6>
+                <p>{{ task.description|linebreaks }}</p>
+
+                <h6>Status</h6>
+
+                {% if task.completed %}
+                    <span class="badge bg-success">Completed</span>
+                {% else %}
+                    <span class="badge bg-warning text-dark">Incomplete</span>
+                {% endif %}
+
+                <hr>
+
+                <a href="{% url 'updateTask' task.id %}"
+                   class="btn btn-primary">
+                    Edit Task
+                </a>
+
+                <a href="{% url 'deleteTask' task.id %}"
+                   class="btn btn-danger">
+                    Delete Task
+                </a>
+
+                <a href="{% url 'alltasks' %}"
+                   class="btn btn-outline-secondary">
+                    Back
+                </a>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
